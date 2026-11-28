@@ -1,16 +1,31 @@
 ﻿@page "/"
 @using Microsoft.AspNetCore.Components.QuickGrid
 @using WordCollector.Client.Pages.Shared
+@using Blazicons
 
 <div>
-    <button class="btn btn-primary" @onclick="() => OpenWordEntryModal(null)">Add Word</button>
+    <button class="btn btn-primary mb-3" @onclick="() => OpenWordEntryModal(null)">
+        Add Word
+    </button>
+    <button class="btn btn-primary mb-3" @onclick="() => sentenceModal.Show()">
+        Add from Sentence
+    </button>
 </div>
+<FormModal IsVisible="isModalVisible"
+           Title="@modalTitle"
+           FormComponentType="typeof(WordForm)"
+           FormParameters="formParameters"
+           OnClose="() => isModalVisible = false" />
 
-<Modal IsVisible="isModalVisible"
-       Title="@modalTitle"
-       FormComponentType="typeof(WordForm)"
-       FormParameters="formParameters"
-       OnClose="() => isModalVisible = false" />
+<ConfirmModal @ref="deleteDialog"
+              Title="Delete Word"
+              Message="@($"Are you sure you want to delete '{WordToDelete?.Word}'?")"
+              ConfirmText="Delete"
+              OnConfirmation="ConfirmDelete" />
+
+<AddSentenceModal @ref="sentenceModal"
+                  OnSave="SaveExtractedWordsAsync"
+                  IsSaving="@isSaving" />
 
 <div class="container mt-4">
     <div class="card shadow-sm">
@@ -22,7 +37,7 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0">
-                            <i class="bi bi-search"></i>
+                            <Blazicon Svg="BootstrapIcon.Search" />
                         </span>
                         <input type="text"
                                class="form-control border-start-0 ps-0"
@@ -59,30 +74,22 @@
                                Pagination="@pagination"
                                Class="table table-hover table-striped align-middle mb-0">
                         <TemplateColumn Title="Actions">
-                            <button @onclick="() => OpenWordEntryModal(context)">Edit</button>
+                            <button type="button" @onclick="() => OpenWordEntryModal(context)">
+                                <Blazicon Svg="BootstrapIcon.Pencil" />
+                            </button>
+                            <button type="button" @onclick="() => OpenDeleteModal(context)">
+                                <Blazicon Svg="BootstrapIcon.Trash" />
+                            </button>
                         </TemplateColumn>
                         <PropertyColumn Property="@(x => x.Id)" Sortable="true" />
                         <PropertyColumn Property="@(x => x.Word)" Sortable="true" />
                         <PropertyColumn Property="@(x => x.Type)" Sortable="true" />
                     </QuickGrid>
-                </div
+                </div>
                 <div class="mb-0">
                     <Paginator State="@pagination" />
                 </div>
             }
         </div>
-@* 
-        <!-- Card Footer with Result Count & Pagination -->
-        @if (!isLoading && string.IsNullOrEmpty(errorMessage))
-        {
-            <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center py-2">
-                <small class="text-muted">
-                    Showing <strong>@FilteredEmployees.Count()</strong> of <strong>@allEmployees.Count</strong> records
-                </small>
-                <div class="mb-0">
-                    <Paginator State="@pagination" />
-                </div>
-            </div>
-        } *@
     </div>
 </div>

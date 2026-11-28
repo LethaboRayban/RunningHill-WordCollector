@@ -43,19 +43,45 @@ public class WordsController(AppDbContext _context) : ControllerBase
        
     }
 
+    [HttpPost("batch")]
+    public async Task<IActionResult> SaveBatch(List<WordEntry> entries)
+    {
+        foreach (var item in entries)
+        {
+            // if word exists, update 
+            var existing = await _context.Words
+                .FirstOrDefaultAsync(w => w.Word.ToLower() == item.Word.ToLower());
+
+            if (existing != null)
+            {
+                existing.Type = item.Type;
+            }
+            else
+            {
+                _context.Words.Add(new WordEntry
+                {
+                    Word = item.Word,
+                    Type = item.Type
+                });
+            }
+        }
+
+        await _context.SaveChangesAsync();
+        return Ok();
+    }
+
 
     [HttpPut]
-    public async Task<ActionResult<WordEntry>> EditWord(WordEntry item)
+    public async Task<ActionResult<WordEntry>> EditWord(WordEntry editedWord)
     {
-        var wordToEdit = await _context.Words.FindAsync(item.Id);
+        var wordToEdit = await _context.Words.FindAsync(editedWord.Id);
 
         if (wordToEdit is null)
             return NotFound();
 
-        wordToEdit.Word = item.Word.Trim();
-        wordToEdit.Type = item.Type;
+        editedWord.Word = editedWord.Word.Trim();
 
-        _context.Words.Update(item);
+        _context.Entry(wordToEdit).CurrentValues.SetValues(editedWord);
         await _context.SaveChangesAsync();
 
         return Ok(wordToEdit);
