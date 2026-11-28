@@ -1,0 +1,55 @@
+﻿@using Microsoft.AspNetCore.Components.QuickGrid
+@using WordCollector.Shared
+
+@if (IsVisible)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Words from Sentence</h5>
+                    <button type="button" class="btn-close" @onclick="Close" disabled="@IsSaving"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Enter Sentence:</label>
+                        <textarea class="form-control" rows="3" @bind="SentenceInput" placeholder="Type a sentence here..."></textarea>
+                        <button class="btn btn-primary mt-2" @onclick="ExtractWords">Extract Words</button>
+                    </div>
+
+                    @if (ExtractedWords.Any())
+                    {
+                        <QuickGrid Items="@ExtractedWords.AsQueryable()" 
+                        Class="table table-hover table-striped align-middle mb-0">
+                            <PropertyColumn Property="@(x => x.Word)" Title="Word" Sortable="true" />
+
+                            <TemplateColumn Title="Word Type">
+                                <select class="form-select form-select-sm" @bind="context.Type">
+                                    @foreach (var type in Enum.GetValues<WordType>())
+                                    {
+                                        <option value="@type">@type</option>
+                                    }
+                                </select>
+                            </TemplateColumn>
+
+                            <TemplateColumn Title="Actions">
+                                <button class="btn btn-sm btn-outline-danger" @onclick="@(() => RemoveWord(context))">
+                                    Remove
+                                </button>
+                            </TemplateColumn>
+                        </QuickGrid>
+                    }
+                   
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="Close" disabled="@IsSaving">Cancel</button>
+                    <button type="button" class="btn btn-success" @onclick="HandleSaveClick" disabled="@(!ExtractedWords.Any() || IsSaving)">
+                        @(IsSaving ? "Saving..." : $"Save {ExtractedWords.Count} Words")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

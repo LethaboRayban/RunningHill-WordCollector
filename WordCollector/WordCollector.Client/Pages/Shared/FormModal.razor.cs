@@ -3,7 +3,7 @@ using WordCollector.Shared;
 
 namespace WordCollector.Client.Pages.Shared;
 
-public partial class Modal
+public partial class FormModal
 {
     [Parameter] public bool IsVisible { get; set; }
     [Parameter] public string Title { get; set; } = "Modal Title";

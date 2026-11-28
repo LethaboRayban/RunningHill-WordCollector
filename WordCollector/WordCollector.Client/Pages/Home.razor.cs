@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using WordCollector.Client.Pages.Shared;
 using WordCollector.Shared;
+using static System.Net.WebRequestMethods;
 
 namespace WordCollector.Client.Pages;
 
@@ -19,6 +21,12 @@ public partial class Home
     private PaginationState pagination = new() { ItemsPerPage = 10 };
     private bool isLoading = true;
     private string? errorMessage;
+
+    private ConfirmModal deleteDialog = default!;
+    private WordEntry? WordToDelete;
+
+    private AddSentenceModal sentenceModal = default!;
+    private bool isSaving;
 
     //filtering
     private IQueryable<WordEntry> FilteredWords => words
@@ -87,36 +95,135 @@ public partial class Home
         isModalVisible = true;
     }
 
-    //private async Task FilterByType(WordType? type)
-    //{
-    //    selectedFilter = type;
-    //    await LoadWords();
-    //}
-
     private async Task HandlWordEntrySaved(WordEntry wordEntry)
     {
         if(wordEntry.Id == 0)
         {
-            // Persist newUser to your API or database
-            var response = await _http.PostAsJsonAsync("api/words", wordEntry, jsonOptions);
+            await CreateWord(wordEntry);
 
-
-            if (response.IsSuccessStatusCode)
-            {
-                //newWord = new WordEntry();
-                await LoadWords();
-            }
         }
         else
         {
+            await EditWord(wordEntry);
 
         }
-      
-        await Task.CompletedTask;
     }
 
+    private async Task EditWord(WordEntry wordEntry)
+    {
+        try
+        {
+            var editWordResponse = await _http.PutAsJsonAsync("api/words", wordEntry, jsonOptions);
+            if (editWordResponse.IsSuccessStatusCode)
+            {
+                await LoadWords();
+            }
 
+        }
+        catch (HttpRequestException ex)
+        {
+            //add logging 
+            errorMessage = $"Error fetching data: {ex.Message}";
+        }
 
+        catch (Exception ex)
+        {
+            //add logging
+            errorMessage = $"Something went wrong: {ex.Message}";
+        }
+    }
 
+    private async Task CreateWord(WordEntry wordEntry)
+    {
+        try
+        {
+            var createWordResponse = await _http.PostAsJsonAsync("api/words", wordEntry, jsonOptions);
 
+            if (createWordResponse.IsSuccessStatusCode)
+            {
+                await LoadWords();
+            }
+        }
+        catch (HttpRequestException ex)
+        {
+            //add logging 
+            errorMessage = $"Error fetching data: {ex.Message}";
+        }
+
+        catch (Exception ex)
+        {
+            //add logging
+            errorMessage = $"Something went wrong: {ex.Message}";
+        }
+    }
+
+    private async Task SaveExtractedWordsAsync(List<WordEntry> newWords)
+    {
+        isSaving = true;
+
+        try
+        {
+            var response = await _http.PostAsJsonAsync("api/words/batch", newWords);
+            if (response.IsSuccessStatusCode)
+            {
+                sentenceModal.Close();
+                //statusMessage = $"Saved {newWords.Count} words.";
+                await LoadWords();
+            }
+            else
+            {
+                //tatusMessage = "Failed to save words.";
+            }
+        }
+        catch (HttpRequestException ex)
+        {
+            //add logging 
+            errorMessage = $"Error fetching data: {ex.Message}";
+        }
+
+        catch (Exception ex)
+        {
+            //add logging
+            errorMessage = $"Something went wrong: {ex.Message}";
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private void OpenDeleteModal(WordEntry wordToDelete)
+    {
+        WordToDelete = wordToDelete; 
+        deleteDialog.Show(wordToDelete);
+    }
+
+    private async Task ConfirmDelete((bool Confirmed, int Id) args)
+    {
+        if (args.Confirmed)
+        {
+            try
+            {
+                var response = await _http.DeleteAsync($"api/words/{args.Id}");
+
+                if (response.IsSuccessStatusCode)
+                {
+                    //statusMessage = "Word deleted successfully.";
+                    await LoadWords(); 
+                }
+            }
+            catch (HttpRequestException ex)
+            {
+                //add logging 
+                errorMessage = $"Error deleting data: {ex.Message}";
+            }
+
+            catch (Exception ex)
+            {
+                //add logging
+                errorMessage = $"Something went wrong: {ex.Message}";
+            }
+
+        }
+    }
 }
