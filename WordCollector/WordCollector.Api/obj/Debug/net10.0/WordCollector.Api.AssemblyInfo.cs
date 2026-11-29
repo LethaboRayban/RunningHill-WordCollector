@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WordCollector.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a85aea9d6994c9d9eec0502d847b2c3cb7c0287")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f1733225c9fdbe8fd7570c6e6b2cf1d5d4d2e5c8")]
 [assembly: System.Reflection.AssemblyProductAttribute("WordCollector.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WordCollector.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

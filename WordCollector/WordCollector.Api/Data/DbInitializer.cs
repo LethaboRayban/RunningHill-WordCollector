@@ -17,8 +17,8 @@ public static class DbInitializer
 
         var words = new WordEntry[]
         {
-                new WordEntry { Word = "evaluates", Type = WordType.Noun},
-                new WordEntry { Word = "play", Type = WordType.Verb}
+                new WordEntry { Word = "evaluates", WordType = WordType.Noun},
+                new WordEntry { Word = "play", WordType = WordType.Verb}
         };
 
         context.Words.AddRange(words);

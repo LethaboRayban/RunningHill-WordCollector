@@ -22,20 +22,20 @@ namespace WordCollector.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("Word")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                    b.Property<int>("WordType")
+                        .HasColumnType("INTEGER");
 
-                    b.HasIndex("Type");
+                    b.HasKey("Id");
 
                     b.HasIndex("Word")
                         .IsUnique();
+
+                    b.HasIndex("WordType");
 
                     b.ToTable("Words");
                 });
@@ -105,7 +105,7 @@ namespace WordCollector.Api.Migrations
                 {
                     b.HasOne("WordCollector.Shared.WordTypeEntry", "WordTypeEntry")
                         .WithMany()
-                        .HasForeignKey("Type")
+                        .HasForeignKey("WordType")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "326bCGZS89A=",
+  "dgSpecHash": "XpL6KKDRzdY=",
   "success": true,
   "projectFilePath": "C:\\Users\\Admin\\source\\repos\\RunningHill-WordCollector\\WordCollector\\WordCollector.Api\\WordCollector.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Admin\\.nuget\\packages\\blazicons\\4.0.21\\blazicons.4.0.21.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\blazicons.bootstrap\\4.1.7\\blazicons.bootstrap.4.1.7.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\blazor.sonner\\0.0.5\\blazor.sonner.0.0.5.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\blazorcomponentutilities\\1.8.0\\blazorcomponentutilities.1.8.0.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\microsoft.aspnetcore.components.quickgrid\\10.0.15\\microsoft.aspnetcore.components.quickgrid.10.0.15.nupkg.sha512",
@@ -43,7 +44,8 @@
     "C:\\Users\\Admin\\.nuget\\packages\\system.composition.convention\\9.0.0\\system.composition.convention.9.0.0.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\system.composition.hosting\\9.0.0\\system.composition.hosting.9.0.0.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\system.composition.runtime\\9.0.0\\system.composition.runtime.9.0.0.nupkg.sha512",
-    "C:\\Users\\Admin\\.nuget\\packages\\system.composition.typedparts\\9.0.0\\system.composition.typedparts.9.0.0.nupkg.sha512"
+    "C:\\Users\\Admin\\.nuget\\packages\\system.composition.typedparts\\9.0.0\\system.composition.typedparts.9.0.0.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\tailblazor.heroicons\\1.1.1\\tailblazor.heroicons.1.1.1.nupkg.sha512"
   ],
   "logs": []
 }
