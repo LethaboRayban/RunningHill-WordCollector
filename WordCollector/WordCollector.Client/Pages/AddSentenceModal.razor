@@ -1,4 +1,5 @@
-﻿@using Microsoft.AspNetCore.Components.QuickGrid
+﻿@using Blazicons
+@using Microsoft.AspNetCore.Components.QuickGrid
 @using WordCollector.Shared
 
 @if (IsVisible)
@@ -7,7 +8,7 @@
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Add Words from Sentence</h5>
+                    <h5 class="modal-title">Add Sentence</h5>
                     <button type="button" class="btn-close" @onclick="Close" disabled="@IsSaving"></button>
                 </div>
 
@@ -15,13 +16,15 @@
                     <div class="mb-3">
                         <label class="form-label">Enter Sentence:</label>
                         <textarea class="form-control" rows="3" @bind="SentenceInput" placeholder="Type a sentence here..."></textarea>
-                        <button class="btn btn-primary mt-2" @onclick="ExtractWords">Extract Words</button>
                     </div>
-
+                    <button type="button" class="btn-action btn-add" @onclick="ExtractWords">
+                        <Blazicon Svg="BootstrapIcon.FileEarmarkWord" />
+                        Extract Words
+                    </button>
                     @if (ExtractedWords.Any())
                     {
-                        <QuickGrid Items="@ExtractedWords.AsQueryable()" 
-                        Class="table table-hover table-striped align-middle mb-0">
+                        <QuickGrid Items="@ExtractedWords.AsQueryable()"
+                                   Class="table table-hover table-striped align-middle mb-0">
                             <PropertyColumn Property="@(x => x.Word)" Title="Word" Sortable="true" />
 
                             <TemplateColumn Title="Word Type">
@@ -34,7 +37,8 @@
                             </TemplateColumn>
 
                             <TemplateColumn Title="Actions">
-                                <button class="btn btn-sm btn-outline-danger" @onclick="@(() => RemoveWord(context))">
+                                <button type="button" class="btn-action btn-delete" @onclick="@(() => RemoveWord(context))">
+                                    <Blazicon Svg="BootstrapIcon.XCircle" />
                                     Remove
                                 </button>
                             </TemplateColumn>
@@ -44,8 +48,12 @@
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="Close" disabled="@IsSaving">Cancel</button>
-                    <button type="button" class="btn btn-success" @onclick="HandleSaveClick" disabled="@(!ExtractedWords.Any() || IsSaving)">
+                    <button type="button" class="btn-action btn-delete" @onclick="Close" disabled="@IsSaving">
+                        <Blazicon Svg="BootstrapIcon.XCircle" />
+                        Cancel
+                    </button>
+                    <button type="button" class="btn-action btn-add" @onclick="HandleSaveClick" disabled="@(!ExtractedWords.Any() || IsSaving)">
+                        <Blazicon Svg="BootstrapIcon.PlusCircle" />
                         @(IsSaving ? "Saving..." : $"Save {ExtractedWords.Count} Words")
                     </button>
                 </div>
