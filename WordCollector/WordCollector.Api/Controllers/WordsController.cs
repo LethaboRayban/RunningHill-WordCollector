@@ -16,7 +16,7 @@ public class WordsController(AppDbContext _context) : ControllerBase
 
         if (type.HasValue)
         {
-            query = query.Where(x => x.Type == type.Value);
+            query = query.Where(x => x.WordType == type.Value);
         }
 
         return Ok(await query.OrderByDescending(w => w.Id).ToListAsync());
@@ -54,14 +54,14 @@ public class WordsController(AppDbContext _context) : ControllerBase
 
             if (existing != null)
             {
-                existing.Type = item.Type;
+                existing.WordType = item.WordType;
             }
             else
             {
                 _context.Words.Add(new WordEntry
                 {
                     Word = item.Word,
-                    Type = item.Type
+                    WordType = item.WordType
                 });
             }
         }

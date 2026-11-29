@@ -11,7 +11,7 @@
         </div>
         <div class="col-md-6">
             <label class="form-label">Type</label>
-            <InputSelect @bind-Value="WordEntry.Type" class="form-select">
+            <InputSelect @bind-Value="WordEntry.WordType" class="form-select">
                 @foreach (var type in Enum.GetValues<WordType>())
                 {
                     <option value="@type">@type</option>

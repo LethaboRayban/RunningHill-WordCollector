@@ -41,7 +41,7 @@ namespace WordCollector.Client.Pages
                 .Select(word => new WordEntry
                 {
                     Word = word,
-                    Type = WordType.Noun
+                    WordType = WordType.Noun
                 })
                 .ToList();
         }

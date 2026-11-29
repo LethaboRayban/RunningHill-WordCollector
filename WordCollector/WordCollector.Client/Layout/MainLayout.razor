@@ -1,4 +1,8 @@
 ﻿@inherits LayoutComponentBase
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@using Blazor.Sonner
+@using Blazor.Sonner.Common
+
 <div class="page">
     <div class="sidebar">
         <NavMenu />
@@ -6,7 +10,6 @@
 
     <main>
         <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
         </div>
 
         <article class="content px-4">
@@ -14,3 +17,5 @@
         </article>
     </main>
 </div>
+
+<Toaster @rendermode="InteractiveAuto" Position="ToastPosition.BottomRight" RichColors="true" />

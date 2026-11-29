@@ -37,7 +37,7 @@ public class AppDbContext : DbContext
             // Configure Type as a Foreign Key to WordTypes(Id)
             entity.HasOne(w => w.WordTypeEntry)
                   .WithMany()
-                  .HasForeignKey(w => w.Type)
+                  .HasForeignKey(w => w.WordType)
                   .OnDelete(DeleteBehavior.Restrict);
         });
     }

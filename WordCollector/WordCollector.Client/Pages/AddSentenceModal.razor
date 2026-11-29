@@ -25,7 +25,7 @@
                             <PropertyColumn Property="@(x => x.Word)" Title="Word" Sortable="true" />
 
                             <TemplateColumn Title="Word Type">
-                                <select class="form-select form-select-sm" @bind="context.Type">
+                                <select class="form-select form-select-sm" @bind="context.WordType">
                                     @foreach (var type in Enum.GetValues<WordType>())
                                     {
                                         <option value="@type">@type</option>

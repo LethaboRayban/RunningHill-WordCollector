@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Blazor.Sonner.Extensions;
 using WordCollector.Client;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
@@ -15,4 +16,6 @@ builder.Services.AddScoped(sp => new HttpClient
         : new Uri(apiBaseUrl)
 });
 
+builder.Logging.SetMinimumLevel(LogLevel.Debug);
+builder.Services.AddSonner();
 await builder.Build().RunAsync();

@@ -14,7 +14,9 @@
     <SourceRoot Include="C:\Program Files (x86)\Microsoft Visual Studio\Shared\NuGetPackages\" />
   </ItemGroup>
   <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)tailblazor.heroicons\1.1.1\buildTransitive\TailBlazor.HeroIcons.props" Condition="Exists('$(NuGetPackageRoot)tailblazor.heroicons\1.1.1\buildTransitive\TailBlazor.HeroIcons.props')" />
     <Import Project="$(NuGetPackageRoot)microsoft.aspnetcore.components.quickgrid\10.0.15\buildTransitive\Microsoft.AspNetCore.Components.QuickGrid.props" Condition="Exists('$(NuGetPackageRoot)microsoft.aspnetcore.components.quickgrid\10.0.15\buildTransitive\Microsoft.AspNetCore.Components.QuickGrid.props')" />
+    <Import Project="$(NuGetPackageRoot)blazor.sonner\0.0.5\buildTransitive\Blazor.Sonner.props" Condition="Exists('$(NuGetPackageRoot)blazor.sonner\0.0.5\buildTransitive\Blazor.Sonner.props')" />
     <Import Project="$(NuGetPackageRoot)blazicons\4.0.21\buildTransitive\Blazicons.props" Condition="Exists('$(NuGetPackageRoot)blazicons\4.0.21\buildTransitive\Blazicons.props')" />
     <Import Project="$(NuGetPackageRoot)microsoft.entityframeworkcore\10.0.15\buildTransitive\net10.0\Microsoft.EntityFrameworkCore.props" Condition="Exists('$(NuGetPackageRoot)microsoft.entityframeworkcore\10.0.15\buildTransitive\net10.0\Microsoft.EntityFrameworkCore.props')" />
     <Import Project="$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\3.11.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.props" Condition="Exists('$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\3.11.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.props')" />
