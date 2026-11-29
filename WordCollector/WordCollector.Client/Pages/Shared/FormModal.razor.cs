@@ -7,7 +7,6 @@ public partial class FormModal
 {
     [Parameter] public bool IsVisible { get; set; }
     [Parameter] public string Title { get; set; } = "Modal Title";
-    [Parameter] public string ConfirmButtonName { get; set; } = "Confirm";
     [Parameter] public Type? FormComponentType { get; set; }
     [Parameter] public Dictionary<string, object>? FormParameters { get; set; }
     [Parameter] public EventCallback<bool> OnClose { get; set; }

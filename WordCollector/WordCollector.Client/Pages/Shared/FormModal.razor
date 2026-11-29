@@ -1,4 +1,5 @@
-﻿@if (IsVisible && FormComponentType is not null)
+﻿@using Blazicons
+@if (IsVisible && FormComponentType is not null)
 {
     <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
         <div class="modal-dialog">
@@ -13,8 +14,14 @@
                                       Parameters="FormParameters" />
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="Close">Cancel</button>
-                    <button type="button" class="btn btn-primary" @onclick="SaveAsync">@ConfirmButtonName</button>
+                    <button type="button" class="btn-action btn-delete" @onclick="Close">
+                        <Blazicon Svg="BootstrapIcon.XCircle" />
+                        Cancel
+                    </button>
+                    <button type="button" class="btn-action btn-add" @onclick="SaveAsync">
+                        <Blazicon Svg="BootstrapIcon.PlusCircle" />
+                        save
+                    </button>
                 </div>
             </div>
         </div>

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using System.Diagnostics.Metrics;
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -144,12 +145,16 @@ public partial class Home
             await LoadWords();
 
         }
+        catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
+        {
+            Logger.LogError(ex, "Word already exsits");
+            _toastService.Error($"Word already exsits");
+        }
         catch (HttpRequestException ex)
         {
             Logger.LogError(ex, "Error fetching data");
             _toastService.Error($"Error fetching data: {ex.Message}");
         }
-
         catch (Exception ex)
         {
             Logger.LogError(ex, "Something went wrong");

@@ -5,14 +5,6 @@
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 @rendermode InteractiveAuto
 
-<div>
-    <button class="btn btn-primary mb-3" @onclick="() => OpenWordEntryModal(null)">
-        Add Word
-    </button>
-    <button class="btn btn-primary mb-3" @onclick="() => sentenceModal.Show()">
-        Add from Sentence
-    </button>
-</div>
 <FormModal IsVisible="isModalVisible"
            Title="@modalTitle"
            FormComponentType="typeof(WordForm)"
@@ -34,9 +26,9 @@
         <div class="card-header bg-white py-3">
             <div class="row align-items-center g-2">
                 <div class="col-md-6">
-                    <h5 class="mb-0 fw-semibold">Words</h5>
+                    <h5 class="mb-0 fw-semibold">Collection</h5>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-3">
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0">
                             <Blazicon Svg="BootstrapIcon.Search" />
@@ -58,6 +50,18 @@
                         }
                     </div>
                 </div>
+                <div class="col-md-3">
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn-action btn-add" @onclick="() => OpenWordEntryModal(null)">
+                            <Blazicon Svg="BootstrapIcon.Type" />
+                            Add Word
+                        </button>
+                        <button type="button" class="btn-action btn-add" @onclick="() => sentenceModal.Show()">
+                            <Blazicon Svg="BootstrapIcon.TextLeft" />
+                            Add Sentence
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -75,7 +79,7 @@
                     <QuickGrid Items="@FilteredWords"
                                Pagination="@pagination"
                                Class="table table-hover table-striped align-middle mb-0">
-                        <TemplateColumn Title="Actions" Align="Align.End">
+                        <TemplateColumn Title="Actions">
                             <div class="action-group">
                                 <button type="button" class="btn-action btn-edit" @onclick="() => OpenWordEntryModal(context)">
                                     <Blazicon Svg="BootstrapIcon.Pencil" />
