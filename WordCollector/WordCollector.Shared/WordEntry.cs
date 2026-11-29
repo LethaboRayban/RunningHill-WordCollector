@@ -11,7 +11,7 @@ namespace WordCollector.Shared
         public string Word { get; set; } = string.Empty;
 
         [Required]
-        public WordType Type { get; set; }
+        public WordType WordType { get; set; }
 
         public WordTypeEntry? WordTypeEntry { get; set; }
 

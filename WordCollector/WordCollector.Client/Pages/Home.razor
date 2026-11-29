@@ -2,6 +2,8 @@
 @using Microsoft.AspNetCore.Components.QuickGrid
 @using WordCollector.Client.Pages.Shared
 @using Blazicons
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveAuto
 
 <div>
     <button class="btn btn-primary mb-3" @onclick="() => OpenWordEntryModal(null)">
@@ -73,17 +75,20 @@
                     <QuickGrid Items="@FilteredWords"
                                Pagination="@pagination"
                                Class="table table-hover table-striped align-middle mb-0">
-                        <TemplateColumn Title="Actions">
-                            <button type="button" @onclick="() => OpenWordEntryModal(context)">
-                                <Blazicon Svg="BootstrapIcon.Pencil" />
-                            </button>
-                            <button type="button" @onclick="() => OpenDeleteModal(context)">
-                                <Blazicon Svg="BootstrapIcon.Trash" />
-                            </button>
+                        <TemplateColumn Title="Actions" Align="Align.End">
+                            <div class="action-group">
+                                <button type="button" class="btn-action btn-edit" @onclick="() => OpenWordEntryModal(context)">
+                                    <Blazicon Svg="BootstrapIcon.Pencil" />
+                                </button>
+                                <button type="button" class="btn-action btn-delete" @onclick="() => OpenDeleteModal(context)">
+                                    <Blazicon Svg="BootstrapIcon.Trash" />
+                                </button>
+                            </div>
+                            
                         </TemplateColumn>
                         <PropertyColumn Property="@(x => x.Id)" Sortable="true" />
                         <PropertyColumn Property="@(x => x.Word)" Sortable="true" />
-                        <PropertyColumn Property="@(x => x.Type)" Sortable="true" />
+                        <PropertyColumn Property="@(x => x.WordType)" Sortable="true" />
                     </QuickGrid>
                 </div>
                 <div class="mb-0">

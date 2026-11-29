@@ -1,5 +1,8 @@
-﻿namespace WordCollector.Shared
+﻿using System.Text.Json.Serialization;
+
+namespace WordCollector.Shared
 {
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum WordType
     {
         Noun,
